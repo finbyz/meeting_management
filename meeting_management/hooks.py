@@ -8,7 +8,7 @@ app_title = "Meeting Management"
 app_publisher = "Finbyz Tech PVT LTD"
 app_description = "meeting"
 app_email = "info@finbyz.tech"
-app_license = "MIT"
+app_license = "gpl-3.0"
 
 # Includes in <head>
 # ------------------
