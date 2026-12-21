@@ -26,8 +26,6 @@ not in a separate calendar, a Word file or an Excel sheet of minutes.
 - A calendar view of all schedules.
 - **Create Meeting** turns a schedule into the minutes document.
 
-![Creating a Meeting Schedule from a Lead and sending the invitation](https://user-images.githubusercontent.com/18363620/228183395-bf6f95c5-499f-4a32-9012-70b1d2e3a05f.gif)
-
 ### Meeting (the minutes)
 
 - A submittable document with party, meeting from and to, the person who arranged it, contact and address, and
@@ -43,8 +41,6 @@ not in a separate calendar, a Word file or an Excel sheet of minutes.
 - On submit, a comment with the meeting link and discussion is added to the Lead or Customer timeline. For a
   Lead, the industry is copied to the Lead and a blank email, name or mobile is filled in. Next contact,
   turnover and business specifics are copied too if your Lead has fields with those names.
-
-![Creating a Meeting with minutes and actionables](https://user-images.githubusercontent.com/18363620/228183700-000193bd-68f3-4ce2-927f-f4c57fda4613.gif)
 
 ### On Lead, Customer and Opportunity
 
@@ -103,8 +99,6 @@ Change `version-15` to the branch for your version.
 
 Supplier is a party type on both documents, but it has no buttons, so create those from the list. The invitation
 is an email with a calendar file. It does not sync with Google Calendar or Outlook.
-
-Video walk-through: [How to use the Meeting Management app in ERPNext](https://www.youtube.com/watch?v=u3WYIUx5TD0).
 
 ## Licence
 
