@@ -30,7 +30,7 @@ class MeetingSchedule(Document):
 			return
 
 		CRLF = "\r\n"
-		default_sender_name, default_sender =frappe.db.get_value('Email Account',{'default_outgoing':1},['name','email_id'])
+		default_sender_name, default_sender = frappe.db.get_value('Email Account',{'default_outgoing':1},['name','email_id']) or (None, None)
 		
 		if not default_sender:
 			frappe.throw("Please Setup Default Outgoing Email Account.")

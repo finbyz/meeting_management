@@ -6,9 +6,19 @@ from . import __version__ as app_version
 app_name = "meeting_management"
 app_title = "Meeting Management"
 app_publisher = "Finbyz Tech PVT LTD"
-app_description = "meeting"
+app_description = "Schedule meetings, send invitations and keep minutes, actionables and expenses on Lead, Customer and Opportunity"
 app_email = "info@finbyz.tech"
-app_license = "MIT"
+app_license = "gpl-3.0"
+required_apps = ["erpnext"]
+
+add_to_apps_screen = [
+	{
+		"name": "meeting_management",
+		"logo": "/assets/meeting_management/images/meeting_management-logo.svg",
+		"title": "Meeting Management",
+		"route": "/app/meeting-schedule",
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -102,7 +112,8 @@ doctype_js = {
 # ---------------
 # Override standard doctype classes
 override_doctype_dashboards = {
-	"Lead": "meeting_management.api.lead_get_data"
+	"Lead": "meeting_management.api.lead_get_data",
+	"Customer": "meeting_management.api.customer_get_data",
 }
 # override_doctype_class = {
 #	"ToDo": "custom_app.overrides.CustomToDo"
