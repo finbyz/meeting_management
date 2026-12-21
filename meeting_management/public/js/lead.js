@@ -3,7 +3,7 @@
 
 frappe.ui.form.on('Lead', {
 	refresh: function(frm) {
-		
+		if (frm.doc.__islocal) return;
 			frm.add_custom_button(__("Meeting Schedule"), function() {
 				return frappe.call({
 					method : "meeting_management.meeting_management.doc_event.lead.make_meetings",
