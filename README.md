@@ -1,39 +1,110 @@
-## Table of Contents
-	
- - [What does the App do](#what-does-the-app-do)
- - [How to use Meeting Schedule](#how-to-use-meeting-schedule)
- - [How to use Meeting Notes](#how-to-use-meeting-notes)
- 
- 
-## What does the App do
-* This App helps in scheduling the Meeting and Add meeting notes directly from the ERPNext in Lead, Opportunity and Customer Doc type.
-* This app integrates seamlessly without any hassle and error.
-* You can view the number of meetings done for the particular Leads, Opportunity or customer under the connection (Dashboard) section for the reference.
+# Meeting Management for ERPNext
 
-[![2  How to Use Meeting Management App in ERPNext](https://user-images.githubusercontent.com/18363620/228132633-80342d1c-8a2a-4d88-bc88-be04e5eaf377.png)](https://youtube.com/watch?v=u3WYIUx5TD0&feature=shares)
+Schedule customer meetings, email the invitation, and keep the minutes, action items and meeting expenses on the
+Lead, Customer or Opportunity they belong to.
 
+Built and maintained by [FinByz Tech](https://finbyz.tech/erpnext). Full guide with screenshots:
+[Meeting Management for ERPNext](https://finbyz.tech/erpnext/apps/meeting-management-erpnext).
+Also listed on [Frappe Cloud Marketplace](https://cloud.frappe.io/marketplace/apps/meeting_management).
 
-## How to use Meeting Schedule
-* Before this Meeting App, I am sure you must be using your Email Calendar, Google Calendar to schedule the meeting with your Leads/Opportunity/Customers.
-* Also, you must have noticed it takes time to draft and email, also, we miss out on uniformity for every meeting invite we send.
-* Well, through this App, all these things would be sorted, and it would give you seamless experience in scheduling meeting and sending them the invitation through single platform.
-* The unique part is this would also be seen in the history of the document (Lead, Opportunity or customer)
-* Quick Video to understand the Meeting Schedule Document Process: 
+## Who it is for
 
-![1_AdobeExpress](https://user-images.githubusercontent.com/18363620/228183395-bf6f95c5-499f-4a32-9012-70b1d2e3a05f.gif)
+Sales and account teams on ERPNext who want the invitation, the minutes and the follow-up on the same record,
+not in a separate calendar, a Word file or an Excel sheet of minutes.
 
+## What the app adds
 
+### Meeting Schedule
 
-## How to use Meeting Notes
-* I am sure most of us have used or have been using MOM (Minute of Meetings) format in excel or word format to track the points discussed and Actionable for the meetings.
-* This old way of drafting meeting notes does not have proper uniformity, nor you can have proper tracking mechanism for future reference.
-* Well, through this Meeting Notes you can have proper meeting discussion, actionable and expenses can be tracked in the document.
-* The best part is this meeting Note can be directly access from the meetings you have schedule. It means you can use it for the Leads, Opportunity and Customer doc type.
-* This would also be seen in the history of the document.
-* Quick Video to understand the Meeting Note (Create Meeting) Document Process:
+- A document for planned meetings: party type (Lead, Customer, Supplier or Sales Partner), party, scheduled from
+  and to, company, contact, mobile, email, agenda, CC list and an "Is Online" tick.
+- Contact, address and organisation details are filled from the party. The end time defaults to one hour after
+  the start.
+- An invitation message is drafted from the contact name, company and time, and can be edited.
+- **Send Invitation** emails the contact and the CC list with a calendar file (`invite.ics`) attached, and records
+  the email as a Communication on the schedule.
+- A calendar view of all schedules.
+- **Create Meeting** turns a schedule into the minutes document.
 
-![2_AdobeExpress](https://user-images.githubusercontent.com/18363620/228183700-000193bd-68f3-4ce2-927f-f4c57fda4613.gif)
+### Meeting (the minutes)
 
+- A submittable document with party, meeting from and to, the person who arranged it, contact and address, and
+  organisation facts (turnover, employees, industry, business specifics).
+- Tables for company representatives (employees) and party representatives (contacts with designation, mobile
+  and email).
+- A discussion field and an Actionables table: the action, the responsible employee and the expected completion
+  date.
+- Next contact by and next contact date.
+- Meeting expenses: local travel, train, flight, food and lodging, with the total worked out on the form.
+- **Send Mail** emails the minutes and actionables to the party representatives and CC list with a calendar file,
+  and logs a Communication.
+- On submit, a comment with the meeting link and discussion is added to the Lead or Customer timeline. For a
+  Lead, the next contact, turnover, industry and business specifics are copied back to the Lead, and a blank
+  email, name or mobile is filled in.
 
+### On Lead, Customer and Opportunity
 
+- The Create menu gets **Meeting Schedule** and **Meeting**, which open a new document with the party and
+  contact details already filled.
+- The Lead connections panel shows the linked Meeting Schedules and Meetings. On versions 14 and 15 the Customer
+  connections panel shows them too.
 
+### Doctypes
+
+| Doctype | Type |
+| --- | --- |
+| Meeting Schedule | Document, calendar view |
+| Meeting | Submittable document |
+| Meeting Actionable | Child table |
+| Meeting Company Representative | Child table |
+| Meeting Party Representative | Child table |
+
+## Supported versions
+
+| ERPNext / Frappe | Branch |
+| --- | --- |
+| Version 16 | `version-16` |
+| Version 15 | `version-15` |
+| Version 14 | `version-14` |
+
+Install from the branch that matches your ERPNext version. The `main` branch is not kept current.
+
+## Installation
+
+From Frappe Cloud, add the app to your bench from the
+[Marketplace](https://cloud.frappe.io/marketplace/apps/meeting_management).
+
+On a self-hosted bench:
+
+```bash
+cd ~/frappe-bench
+bench get-app https://github.com/finbyz/meeting_management --branch version-15
+bench --site your-site install-app meeting_management
+```
+
+Change `version-15` to the branch for your version.
+
+## First use
+
+1. Set up a default outgoing Email Account. Invitations and minutes are sent through it.
+2. Open a Lead, Customer or Opportunity and choose **Create > Meeting Schedule**. Check the time, agenda and
+   message, then press **Send Invitation**.
+3. After the meeting, press **Create Meeting** on the schedule (or **Create > Meeting** on the record). Add who
+   attended, the discussion and the actionables.
+4. Press **Send Mail** if you want to share the minutes, then submit the Meeting. The note appears on the Lead or
+   Customer timeline.
+
+Supplier is a party type on both documents, but it has no buttons, so create those from the list. The invitation
+is an email with a calendar file. It does not sync with Google Calendar or Outlook.
+
+## Licence
+
+GNU General Public License v3. See [license.txt](license.txt).
+
+## Documentation and support
+
+- Guide: [Meeting Management for ERPNext](https://finbyz.tech/erpnext/apps/meeting-management-erpnext)
+- More open-source apps: [ERPNext apps by FinByz](https://finbyz.tech/erpnext/apps)
+- Help with set-up or changes: [contact FinByz Tech](https://finbyz.tech/contact)
+
+FinByz Tech is an ERPNext partner founded in 2016, with 200+ projects in 15+ countries.
