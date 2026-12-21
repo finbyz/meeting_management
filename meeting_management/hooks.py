@@ -198,3 +198,14 @@ override_doctype_dashboards = {
 from erpnext.selling.doctype.customer import customer_dashboard
 from meeting_management.api import customer_get_data
 customer_dashboard.get_data = customer_get_data
+
+
+# Apps screen tile (added Dec 2026, FinByz logo set)
+add_to_apps_screen = [
+	{
+		"name": "meeting_management",
+		"logo": "/assets/meeting_management/images/meeting_management-logo.svg",
+		"title": "Meeting Management",
+		"route": "/app",
+	}
+]
