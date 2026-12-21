@@ -3,7 +3,8 @@ name = "meeting_management"
 authors = [
     { name = "Finbyz Tech PVT LTD", email = "info@finbyz.tech"}
 ]
-description = "meeting"
+description = "Meeting scheduling and minutes for ERPNext"
+license = {text = "GPL-3.0-only"}
 requires-python = ">=3.14"
 readme = "README.md"
 dynamic = ["version"]
